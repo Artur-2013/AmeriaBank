@@ -1,36 +1,32 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Header from './components/Header';
-import Footer from './components/Footer';
-import Glxavor from './pages/Glxavor';
-import Cards from './pages/Cards';
-import Hashivner from './pages/Hashivner';
-import Login from './pages/Login';
-import Poxancumner from './pages/Poxancumner';
-import Tvayin from './pages/Tvayin';
-import Varker from './pages/Varker';
-import Xnayoxutyuner from './pages/Xnayoxutyuner';
-import './App.css';
+  import { BrowserRouter, Routes, Route } from 'react-router-dom';
+  import Header from './components/Header';
+  import Footer from './components/Footer';
+  import Glxavor from './pages/Glxavor';
+  import Cards from './pages/Cards';
+  import Hashivner from './pages/Hashivner';
+  import Login from './pages/Login';
+  import Poxancumner from './pages/Poxancumner';
+  import Tvayin from './pages/Tvayin';
+  import Varker from './pages/Varker';
+  import Xnayoxutyuner from './pages/Xnayoxutyuner';
+  import './App.css';
 
-export default function App() {
-  return (
-    <BrowserRouter>
-      <div className="app">
-        <Header />
-        <main className="app-content">
-          <Cards />
-          {/*<Glxavor />
-          <Hashivner />
-          <Login />
-          <Poxancumner />
-          <Tvayin />
-          <Varker /> */}
-          <Routes>
-            <Route path="/" element={<Xnayoxutyuner />} />
-            <Route path="/tvayin" element={<Tvayin />} />
-          </Routes>
-        </main>
-        <Footer />
-      </div>
-    </BrowserRouter>
-  );
-}
+  export default function App() {
+    return (
+      <BrowserRouter>
+        <div className="app">
+          <Header />
+          <main className="app-content">
+            <Cards />
+            {/*<Glxavor />
+            <Hashivner />
+            <Login />
+            <Poxancumner />
+            <Tvayin />
+            <Varker /> */}
+          </main>
+          <Footer />
+        </div>
+      </BrowserRouter>
+    );
+  }
