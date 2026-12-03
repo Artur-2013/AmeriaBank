@@ -1,6 +1,13 @@
 import './Footer.css';
 
-export default function Footer() {
+export default function Footer({
+  feedbackText,
+  greeting,
+  disclaimer,
+  columns = [],
+  contacts = {},
+  chatBubbleText,
+}) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -10,73 +17,32 @@ export default function Footer() {
       <button
         type="button"
         className="ameria-feedback-tab"
-        aria-label="Ասա կարծիքդ"
+        aria-label={feedbackText}
       >
-        Ասա կարծիքդ
+        {feedbackText}
       </button>
 
       <footer className="ameria-footer">
         <div className="ameria-footer-inner">
           <div className="ameria-footer-notice">
-            <p className="ameria-footer-greeting">Հարգելի՛ օգտատեր,</p>
-            <p className="ameria-footer-disclaimer">
-              Կայքի որևէ տեղեկության վերաբերյալ տարբեր լեզուներում անհամապատասխանության, ինչպես նաև ռուսերեն և անգլերեն տեքստերում ոչ ամբողջական նյութ տեսնելու դեպքում խնդրում ենք առաջնորդվել հայերեն տարբերակով։
-            </p>
+            <p className="ameria-footer-greeting">{greeting}</p>
+            <p className="ameria-footer-disclaimer">{disclaimer}</p>
           </div>
 
           <div className="ameria-footer-body">
             <div className="ameria-footer-columns">
-              <div className="ameria-footer-col">
-                <h3 className="ameria-footer-title">Հիմնական</h3>
-                <ul className="ameria-footer-list">
-                  <li><a href="#glxavor">Բանկի մասին</a></li>
-                  <li><a href="#glxavor">Բանկի հիմնական ձեռքբերումները</a></li>
-                  <li><a href="#glxavor">Հաշվետվություններ</a></li>
-                  <li><a href="#glxavor">Էական փաստեր</a></li>
-                  <li><a href="#glxavor">Էթիկայի կանոններ</a></li>
-                  <li><a href="#glxavor">Բանկի ղեկավարները</a></li>
-                  <li><a href="#glxavor">Կորպորատիվ կառավարում</a></li>
-                  <li><a href="#glxavor">Նշանակալից մասնակցություն ունեցող անձինք</a></li>
-                  <li><a href="#glxavor">Մասնաճյուղեր և բանկոմատներ</a></li>
-                  <li><a href="#glxavor">Բաժնետերեր և ներդրողներ</a></li>
-                  <li><a href="#glxavor">Բանկի կառուցվածքը</a></li>
-                  <li><a href="#glxavor">Ամերիա Օգնական</a></li>
-                  <li><a href="#glxavor">Հետադարձ կապ</a></li>
-                </ul>
-              </div>
-
-              <div className="ameria-footer-col">
-                <h3 className="ameria-footer-title">Այլ տեղեկատվություն</h3>
-                <ul className="ameria-footer-list">
-                  <li><a href="#glxavor">Նորություններ</a></li>
-                  <li><a href="#glxavor">Բլոգ</a></li>
-                  <li><a href="#glxavor">ԿՍՊ (CSR)</a></li>
-                  <li><a href="#glxavor">Համագործակցության առաջարկ</a></li>
-                  <li><a href="#glxavor">Ավելին</a></li>
-                  <li><a href="#glxavor">Բանկի կողմից օտարվող գույք</a></li>
-                  <li><a href="#glxavor">Գնումներ</a></li>
-                  <li><a href="#glxavor">Իրավական ակտեր</a></li>
-                  <li><a href="#glxavor">Հիմնական նոստրո հաշիվներ</a></li>
-                  <li><a href="#glxavor">Հաճախորդների իրավունքները</a></li>
-                  <li><a href="#glxavor">Կարծիքի/բողոքի օնլայն հայտ</a></li>
-                  <li><a href="#glxavor">Ապահովագրական ընկերությունների ցանկ</a></li>
-                  <li><a href="#glxavor">Համագործակցող գնահատող ընկերությունների ցանկ</a></li>
-                  <li><a href="#glxavor">Օգտակար հղումներ</a></li>
-                  <li><a href="#glxavor">Ֆինանսական անվտանգության խորհուրդներ</a></li>
-                  <li><a href="#glxavor">Stop գործիքներ</a></li>
-                </ul>
-              </div>
-
-              <div className="ameria-footer-col">
-                <h3 className="ameria-footer-title">Աշխատանք</h3>
-                <ul className="ameria-footer-list">
-                  <li><a href="#glxavor">Ամերիա թիմ</a></li>
-                  <li><a href="#glxavor">Ինչու մեզ հետ</a></li>
-                  <li><a href="#glxavor">Երիտասարդներին</a></li>
-                  <li><a href="#glxavor">Ամերիա սերունդ</a></li>
-                  <li><a href="#glxavor">Աշխատատեղեր</a></li>
-                </ul>
-              </div>
+              {columns.map((col, colIndex) => (
+                <div key={colIndex} className="ameria-footer-col">
+                  <h3 className="ameria-footer-title">{col.title}</h3>
+                  <ul className="ameria-footer-list">
+                    {col.links.map((linkText, linkIndex) => (
+                      <li key={linkIndex}>
+                        <a href="#glxavor">{linkText}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
 
             <div className="ameria-footer-contacts">
@@ -86,8 +52,8 @@ export default function Footer() {
                   <circle cx="12" cy="10.8" r="2" />
                 </svg>
                 <div className="ameria-contact-text">
-                  <div className="ameria-contact-heading">ԳԼԽԱՄԱՍԱՅԻՆ ԳՐԱՍԵՆՅԱԿ</div>
-                  <div className="ameria-contact-value">Վազգեն Սարգսյան 2, Երևան 0010, ՀՀ</div>
+                  <div className="ameria-contact-heading">{contacts.addressTitle}</div>
+                  <div className="ameria-contact-value">{contacts.addressValue}</div>
                 </div>
               </div>
 
@@ -96,8 +62,8 @@ export default function Footer() {
                   <path d="M6.5 4h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z" />
                 </svg>
                 <div className="ameria-contact-text">
-                  <div className="ameria-contact-heading">Հեռախոսահամար ՝</div>
-                  <div className="ameria-contact-value">(+37410) 56 11 11 կամ (+37412) 561111</div>
+                  <div className="ameria-contact-heading">{contacts.phoneTitle}</div>
+                  <div className="ameria-contact-value">{contacts.phoneValue}</div>
                 </div>
               </div>
 
@@ -107,8 +73,8 @@ export default function Footer() {
                   <path d="M4 7l8 6 8-6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 <div className="ameria-contact-text">
-                  <a href="mailto:info@ameriabank.am" className="ameria-contact-mail">
-                    info@ameriabank.am
+                  <a href={`mailto:${contacts.email}`} className="ameria-contact-mail">
+                    {contacts.email}
                   </a>
                 </div>
               </div>
@@ -119,7 +85,7 @@ export default function Footer() {
 
       <div className="ameria-floating-chat">
         <button type="button" className="ameria-chat-bubble-btn">
-          Հարցեր ունե՞ս
+          {chatBubbleText}
         </button>
 
         <div className="ameria-chat-actions">
