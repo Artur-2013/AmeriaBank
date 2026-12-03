@@ -1,16 +1,3 @@
-/*
- * 1. React app creation methods
- *  - Vite:  npm create vite@latest my-app -- --template react
- *  - CRA:   npx create-react-app my-app   (հնացած)
- *  - Next.js: npx create-next-app@latest
- *  - CDN:   <script> React + ReactDOM + Babel (միայն թեստի համար)
- *
- * 2. JSX + 3. Babel
- *  JSX-ը HTML-ի նման գրելաձև է JavaScript-ում։ Բրաուզերը այն չի հասկանում,
- *  Babel-ը այն կոմպիլյացնում է React.createElement(...) կանչերի։
- *    JSX:    <h1 className="t">Բարև</h1>
- *    Babel → React.createElement("h1", { className: "t" }, "Բարև")
- */
 
 import React, { useState } from "react";
 import "./poxancumnerHashvin.css";
@@ -26,30 +13,14 @@ function Section({ className, children }) {
 
 /* 7. Class component + 8. Event Handler */
 class ChatWidget extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = { open: true };
-    this.handleToggle = this.handleToggle.bind(this);
-  }
-
-  handleToggle() {
-    this.setState((prev) => ({ open: !prev.open }));
-  }
-
   render() {
     return (
       <div className="ph-chat">
-        {this.state.open && (
-          <div className="ph-chat-bubble">{this.props.message}</div>
-        )}
-        <button className="ph-chat-btn" onClick={this.handleToggle}>
-          💬
-        </button>
+      
       </div>
     );
   }
 }
-
 /* Functional components + Props */
 function TabButton({ title, active, onClick }) {
   return (
