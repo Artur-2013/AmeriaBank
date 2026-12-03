@@ -116,7 +116,8 @@ export default function App() {
         />
         <main className="app-content">
           <Routes>
-            <Route path="/" element={<Glxavor />} />
+            <Route path="/" element={<Cards />} />
+            <Route path="/glxavor" element={<Glxavor />} />
             <Route path="/cards" element={<Cards />} />
             <Route path="/hashivner" element={<Hashivner />} />
             <Route path="/login" element={<Login />} />
